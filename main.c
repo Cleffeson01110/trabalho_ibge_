@@ -1,4 +1,14 @@
 
+//Instrucoes de compilacao:
+
+//gcc main.c -Iinclude -Llib -libge -Wl,-rpath,'$ORIGIN/lib' -lm -o main
+
+//Instrucoes de execucao:
+
+//./main 5
+
+
+
 #include "ibge_api.h"
 #include <stdio.h>
 #include <stdlib.h>
