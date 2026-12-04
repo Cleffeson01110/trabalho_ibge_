@@ -7,6 +7,12 @@
 
 //./main 5
 
+//quais linhas foram modificadas e como para se adequar a questão
+
+//linha 32 "#define LIMITE_Q5 50.0" originalmente era 20.0 que definia cidades a 20km de distância. mudou o valor pra 50 e aumentou pra 50km
+
+//linha 262, que era originalmente "NATAL" e foi substituída para "João Pessoa", além da linha 264 que era "1", que definia apenas cidades do RN, e mudei pra "2", agora incluindo RN, PB e CE nas buscas ( se for "0" inclui cidades de todos os estados) 
+
 
 
 
