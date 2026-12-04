@@ -12,7 +12,7 @@ make
 
 Para executar:
 
-```bash
+bash
 ./build/trabalho
 ```
 
