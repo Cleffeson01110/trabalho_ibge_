@@ -1,8 +1,8 @@
-# Atividade 03 - Grafos
+Atividade 03 - Grafos
 
 Trabalho desenvolvido em linguagem C utilizando a biblioteca IBGE disponibilizada pelo professor.
 
-## Como executar
+Como executar
 
 Para compilar:
 make
