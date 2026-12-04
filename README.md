@@ -1,26 +1,41 @@
-# Atividade 03 — Grafos e municípios
+# Atividade 03 - Grafos
 
-Resolução das questões 1, 2, 3, 5, 6, 7 e 8 em C, utilizando a [biblioteca IBGE fornecida pelo professor](https://github.com/kennedyufersa/biblioteca_ibge).
+Trabalho desenvolvido em linguagem C utilizando a biblioteca IBGE disponibilizada pelo professor.
 
-## Compilação e execução (Linux)
+## Como executar
+
+Para compilar:
 
 ```bash
 make
+```
+
+Para executar:
+
+```bash
 ./build/trabalho
 ```
 
-Para executar uma questão diretamente, por exemplo a questão 1:
+Também é possível executar uma questão específica:
 
 ```bash
 ./build/trabalho 1
 ```
 
-As consultas à biblioteca precisam de conexão com a internet quando os dados não estão em cache. Para executar a questão 8 com as coordenadas da tabela do enunciado:
+## Questões
 
-```bash
-./build/trabalho 8 --tabela
-```
+- Questão 1: Distância entre municípios.
+- Questão 2: Municípios mais próximos.
+- Questão 3: Municípios dentro de um raio.
+- Questão 5: Busca em largura (BFS).
+- Questão 6: Algoritmo de Dijkstra.
+- Questão 7: Vizinhança entre municípios.
+- Questão 8: Problema do caixeiro viajante.
 
-O mapa da questão 8 fica em `resultados/mapa_q8.html`.
+O mapa da questão 8 está disponível na pasta `resultados`.
 
-Os resultados das questões que dependem da API ainda precisam ser validados, e o relatório final está pendente.
+É necessário acesso à internet para realizar as consultas ao IBGE quando os dados não estão armazenados localmente.
+
+ Integrante
+
+- Cleffeson Ferreira de Souza
