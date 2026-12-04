@@ -48,7 +48,7 @@ static int callback(int codigo,const char *nome,void *ctx) {
     if(nc==MAX){falhou=1;return 0;}
     codigos[nc++]=codigo; return 1;
 }
-/* Lista primeiro os códigos; consulta coordenadas depois, fora do callback. */
+
 static int carregar(int tipo) {
     n=nc=falhou=0; filtro=tipo;
     char arq[80]; snprintf(arq,sizeof arq,"dados/lista%d.txt",tipo);
@@ -85,7 +85,7 @@ static int q3(void){
     for(int i=0;i<n;i++){double x=distancia(&cidades[b],&cidades[i]),y=distancia(&cidades[a],&cidades[i]);if(x<=LIMITE_Q3&&y<=LIMITE_Q3){printf("%s: Mossoró %.2f km; Pau dos Ferros %.2f km\n",cidades[i].nome,x,y);k++;}}
     printf("Total: %d municípios\n",k);return 1;
 }
-/* O grafo é implícito: distância <= limite significa que existe aresta. */
+
 static void caminho(int a,int b,const int *pai){
     int rota[MAX],k=0;for(int i=b;i!=-1&&k<n;i=pai[i]){rota[k++]=i;if(i==a)break;}
     if(!k||rota[k-1]!=a){puts("Caminho inválido.");return;}
@@ -101,7 +101,7 @@ static int q5(void){
     while(ini<fim){int u=fila[ini++];if(u==b)break;for(int v=0;v<n;v++)if(!visitado[v]&&distancia(&cidades[u],&cidades[v])<=LIMITE_Q5){visitado[v]=1;pai[v]=u;fila[fim++]=v;}}
     if(visitado[b])caminho(a,b,pai);else printf("Não existe rota com conexões de até %.2f km.\n",LIMITE_Q5);return 1;
 }
-/* Dijkstra: minimiza a soma dos pesos; modo gargalo minimiza a maior aresta. */
+
 static double dijkstra(int a,int b,double limite,int gargalo,int *pai){
     double d[MAX];int fechado[MAX]={0};
     for(int i=0;i<n;i++){d[i]=DBL_MAX;pai[i]=-1;}d[a]=0;
@@ -121,13 +121,13 @@ static int q6(void){
 static int q7(void){
     if(!carregar(0))return 0;
     int grau[MAX]={0},fora[MAX]={0},maior[100];for(int i=0;i<100;i++)maior[i]=-1;
-    /* Cada par é examinado uma vez; ambos os vértices recebem +1. */
+    
     for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if(distancia(&cidades[i],&cidades[j])<=LIMITE_Q7){grau[i]++;grau[j]++;if(strcmp(cidades[i].uf,cidades[j].uf)){fora[i]++;fora[j]++;}}
     for(int i=0;i<n;i++){int uf=cidades[i].codigo/100000;if(grau[i]>maior[uf])maior[uf]=grau[i];}
     for(int uf=0;uf<100;uf++)for(int i=0;i<n;i++)if(cidades[i].codigo/100000==uf&&grau[i]==maior[uf])printf("%s | %s | %d | %d vizinhos | %d de outra UF\n",cidades[i].uf,cidades[i].nome,cidades[i].codigo,grau[i],fora[i]);
     return 1;
 }
-/* Os 19 pontos da tabela do enunciado: coordenadas obtidas pelo professor com a biblioteca. */
+
 typedef struct {int codigo;const char *nome;double lat,lon;} Ponto;
 static const Ponto pontos[]={
 {2400109,"Acari",-6.423950,-36.639350},{2400208,"Assú",-5.592250,-37.005600},{2400307,"Afonso Bezerra",-5.484150,-36.650150},{2400406,"Água Nova",-6.208850,-38.314950},{2400505,"Alexandria",-6.365650,-37.984400},{2400604,"Almino Afonso",-6.156850,-37.748900},{2400703,"Alto do Rodrigues",-5.342750,-36.687700},{2400802,"Angicos",-5.642400,-36.516700},{2400901,"Antônio Martins",-6.213250,-37.920050},{2401008,"Apodi",-5.628800,-37.865950},{2401107,"Areia Branca",-5.021650,-37.004300},{2401206,"Arez",-6.195250,-35.204450},{2401404,"Baía Formosa",-6.419300,-35.047900},{2401453,"Baraúna",-5.081900,-37.627650},{2401503,"Barcelona",-5.985350,-35.933300},{2401602,"Bento Fernandes",-5.670900,-35.786900},{2401651,"Bodó",-5.954100,-36.440700},{2401701,"Bom Jesus",-6.005900,-35.593800},{2401800,"Brejinho",-6.215850,-35.387900}};
@@ -143,8 +143,7 @@ static void mapa(const Municipio *m,const int *r,double total){
     for(int i=0;i<=T;i++)fprintf(f,"<tr><td>%d</td><td>%s</td><td>%.2f</td></tr>",i+1,m[r[i]].nome,i?distancia(&m[r[i-1]],&m[r[i]]):0.0);
     fputs("</table></html>",f);fclose(f);
 }
-/* Held-Karp: dp[mascara][j] = menor custo saindo de Acari, visitando
-   o conjunto mascara e terminando em j+1. Acari não ocupa um bit. */
+
 static int q8(int offline){
     Municipio m[T]={0};double w[T][T];
     for(int i=0;i<T;i++){if(!offline){if(!obter(pontos[i].codigo,&m[i]))return 0;}else{m[i].codigo=pontos[i].codigo;strcpy(m[i].nome,pontos[i].nome);strcpy(m[i].uf,"RN");m[i].latitude=pontos[i].lat;m[i].longitude=pontos[i].lon;}}
